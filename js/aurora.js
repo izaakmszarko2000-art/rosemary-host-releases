@@ -182,7 +182,7 @@ void main() {
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   gl.clearColor(0, 0, 0, 0);
   function size() {
-    var d = Math.min(window.devicePixelRatio || 1, 1.25);
+    var d = 0.6;
     cv.width = Math.max(1, Math.floor(innerWidth * d));
     cv.height = Math.max(1, Math.floor(innerHeight * d));
     gl.viewport(0, 0, cv.width, cv.height);
@@ -191,7 +191,10 @@ void main() {
   addEventListener('resize', size);
   size();
   var still = matchMedia('(prefers-reduced-motion:reduce)').matches, id = 0;
+  var last = 0;
   function frame(t) {
+    if (t - last < 33) { if (!still && !document.hidden) id = requestAnimationFrame(frame); return; }
+    last = t;
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(U('iTime'), t * 0.001);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
