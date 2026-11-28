@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team - Rosemary Host</title>
+<meta name="description" content="Meet the people behind Rosemary Host.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Team - Rosemary Host">
+<meta property="og:description" content="Meet the people behind Rosemary Host.">
+<meta property="og:image" content="https://rosemaryhost.site/assets/icon-512.png">
+<meta property="og:url" content="https://rosemaryhost.site/team.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#A95765">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:28px}
+.tc{border-radius:22px;overflow:hidden;padding:0;transition:transform .25s,border-color .25s;animation:rise .6s both}
+.tc:hover{transform:translateY(-4px);border-color:rgba(217,154,154,.4)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.tc .bn{height:104px;background:linear-gradient(135deg,var(--rose-dark),#3a1824);background-size:cover;background-position:center;position:relative}
+.tc .bn:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(20,10,14,.55))}
+.tc .av{position:relative;width:92px;height:92px;margin:-46px 0 0 22px;z-index:1}
+.tc .av img,.tc .av b{width:92px;height:92px;border-radius:50%;border:5px solid #1b0f14;object-fit:cover;display:flex;align-items:center;justify-content:center;background:var(--rose-dark);font-size:2rem;color:#fff}
+.tc .dot{position:absolute;right:2px;bottom:4px;width:22px;height:22px;border-radius:50%;border:4px solid #1b0f14;background:#6f6368}
+.dot.online{background:#4ade80}.dot.idle{background:#fbbf24}.dot.dnd{background:#f87171}
+.tc .in{padding:12px 22px 22px}
+.tc h3{margin:0;font-size:1.3rem}.tc .un{color:var(--muted);font-size:.88rem}
+.role{display:inline-block;margin-top:10px;padding:3px 11px;border-radius:99px;font-size:.76rem;font-weight:650;letter-spacing:.04em;color:var(--rose-light);background:rgba(169,87,101,.2);border:1px solid var(--glass-b)}
+.st{margin-top:12px;font-size:.9rem;color:var(--ink)}.st small{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
+.bio{margin-top:10px;color:var(--muted);font-size:.9rem}
+.acts{display:flex;gap:8px;margin-top:16px}
+.acts a,.acts button{flex:1;text-align:center;padding:8px 10px;border-radius:11px;border:1px solid var(--glass-b);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:.85rem;text-decoration:none;cursor:pointer}
+.acts a:hover,.acts button:hover{background:rgba(205,137,137,.16)}
+.note{color:var(--muted);font-size:.85rem;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grain"></div></div>
+<nav><div class="glass">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="">Rosemary Host</a>
+  <div class="links"><a href="index.html#features">Features</a><a href="commands.html">Commands</a><a href="guide.html">Guide</a><a href="changelog.html">Changelog</a><a href="team.html" class="cur">Team</a><a href="status.html">Status</a><a href="index.html#faq">FAQ</a><a href="#" data-discord>Discord</a></div>
+  <a class="btn sm" href="#" data-dl>Download</a>
+</div></nav>
+<main class="wrap page" style="max-width:1000px">
+<div class="eyebrow">Team</div>
+<h1>Meet the team</h1>
+<p class="sub">The people who build and run Rosemary Host. Profiles and status come live from Discord.</p>
+<div id="grid" class="grid"></div>
+<p class="note" id="note"></p>
+</main>
+
+<footer><div class="wrap">
+  <div class="flinks"><a href="index.html">Home</a><a href="commands.html">Commands</a><a href="guide.html">Guide</a><a href="changelog.html">Changelog</a><a href="team.html">Team</a><a href="status.html">Status</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#" data-discord>Discord</a></div>
+  Rosemary Host &middot; Made by Rxn &middot; <span data-ver></span><br>
+  Not affiliated with Discord.
+</div></footer>
+
+<script src="js/main.js"></script>
+<script>
+(function(){
+  var API="https://njqgjcagbgrdlwrxiwgz.supabase.co/functions/v1/team";
+  var LABEL={online:"Online",idle:"Idle",dnd:"Do not disturb",offline:"Offline"};
+  var grid=document.getElementById("grid"),first=true;
+  var FALLBACK=[{id:"269279369757720576",role:"Owner"},{id:"1150798957988040785",role:"Owner"},{id:"1332030573677514878",role:"Owner"}];
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function card(m,i){
+    var c=el("div","glass tc");c.style.animationDelay=(i*90)+"ms";
+    var bn=el("div","bn");
+    if(m.banner)bn.style.backgroundImage="url("+m.banner+")";else if(m.color)bn.style.background="linear-gradient(135deg,"+m.color+",#2a141b)";
+    c.appendChild(bn);
+    var av=el("div","av");
+    if(m.avatar){var im=el("img");im.alt="";im.src=m.avatar;im.onerror=function(){im.replaceWith(el("b","",(m.name||"?").charAt(0).toUpperCase()))};av.appendChild(im)}else av.appendChild(el("b","",(m.name||"?").charAt(0).toUpperCase()));
+    av.appendChild(el("span","dot "+(LABEL[m.status]?m.status:"")));c.appendChild(av);
+    var inn=el("div","in");inn.appendChild(el("h3","",m.name||"Team member"));
+    if(m.username)inn.appendChild(el("div","un","@"+m.username));
+    inn.appendChild(el("span","role",m.role||"Team"));
+    if(LABEL[m.status]){var st=el("div","st",LABEL[m.status]);var sub=m.activity||m.custom;if(sub)st.appendChild(el("small","",sub));inn.appendChild(st)}
+    if(m.bio)inn.appendChild(el("div","bio",m.bio));
+    var a=el("div","acts");var l=el("a","","Discord profile");l.href=m.profileUrl||("https://discord.com/users/"+m.id);l.target="_blank";l.rel="noopener";a.appendChild(l);
+    var cp=el("button","","Copy ID");cp.type="button";cp.onclick=function(){try{navigator.clipboard.writeText(m.id);cp.textContent="Copied";setTimeout(function(){cp.textContent="Copy ID"},1400)}catch(e){}};a.appendChild(cp);
+    inn.appendChild(a);c.appendChild(inn);return c;
+  }
+  function draw(list){grid.innerHTML="";list.forEach(function(m,i){grid.appendChild(card(m,i))})}
+  function load(){
+    fetch(API,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+      if(first||grid.children.length!==j.members.length)draw(j.members);else{grid.innerHTML="";j.members.forEach(function(m,i){var c=card(m,i);c.style.animation="none";grid.appendChild(c)})}
+      first=false;
+    }).catch(function(){if(first){draw(FALLBACK);document.getElementById("note").textContent="Live profiles are unavailable right now.";first=false}});
+  }
+  load();setInterval(load,30000);
+})();
+</script>
+</body>
+</html>
