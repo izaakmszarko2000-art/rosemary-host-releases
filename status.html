@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Service status - Rosemary Host</title>
+<meta name="description" content="Live status of Rosemary Host: accounts, cloud sync, AI assistant, downloads and the website.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Service status - Rosemary Host">
+<meta property="og:description" content="Live status of Rosemary Host services.">
+<meta property="og:image" content="https://rosemaryhost.site/assets/icon-512.png">
+<meta property="og:url" content="https://rosemaryhost.site/status.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#A95765">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.banner{display:flex;align-items:center;gap:16px;padding:22px 26px;margin-bottom:26px}
+.banner h2{margin:0;font-size:1.5rem}
+.banner small{color:var(--muted);display:block;margin-top:2px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;background:#8a7b80;box-shadow:0 0 0 0 transparent}
+.dot.up{background:#4ade80;box-shadow:0 0 0 6px rgba(74,222,128,.15)}
+.dot.slow{background:#fbbf24;box-shadow:0 0 0 6px rgba(251,191,36,.15)}
+.dot.down{background:#f87171;box-shadow:0 0 0 6px rgba(248,113,113,.15)}
+.dot.chk{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.svc{display:flex;align-items:center;gap:14px;padding:16px 22px;margin-bottom:12px}
+.svc .n{flex:1;min-width:0}.svc .n b{display:block;font-weight:650;color:var(--ink)}.svc .n span{color:var(--muted);font-size:.88rem}
+.svc .st{text-align:right;font-size:.92rem;color:var(--muted);white-space:nowrap}
+.svc .st b{display:block;color:var(--ink);font-weight:600}
+.notice{padding:16px 22px;margin-bottom:22px;border-color:rgba(251,191,36,.45)}
+.notice.major{border-color:rgba(248,113,113,.55)}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grain"></div></div>
+<nav><div class="glass">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="">Rosemary Host</a>
+  <div class="links"><a href="index.html#features">Features</a><a href="commands.html">Commands</a><a href="guide.html">Guide</a><a href="changelog.html">Changelog</a><a href="status.html" class="cur">Status</a><a href="index.html#faq">FAQ</a><a href="#" data-discord>Discord</a></div>
+  <a class="btn sm" href="#" data-dl>Download</a>
+</div></nav>
+<main class="wrap page" style="max-width:820px">
+<div class="eyebrow">Status</div>
+<h1>Service status</h1>
+<p class="sub">Live checks run from your browser right now. They refresh every minute.</p>
+
+<div id="notice" class="glass notice" style="display:none"></div>
+<div class="glass banner"><span id="odot" class="dot chk"></span><div><h2 id="otitle">Checking services...</h2><small id="osub"></small></div></div>
+
+<div id="list"></div>
+
+<div class="glass svc"><span class="dot up"></span><div class="n"><b>Your bots</b><span>Run on your own PC, so they do not depend on our servers.</span></div><div class="st"><b>On your PC</b></div></div>
+
+<h2>Past incidents</h2>
+<div id="inc"><p class="muted">No incidents reported.</p></div>
+<p class="muted" style="margin-top:28px;font-size:.9rem">Seeing a problem that is not listed here? Tell us in the Discord server and we will look into it.</p>
+</main>
+
+<footer><div class="wrap">
+  <div class="flinks"><a href="index.html">Home</a><a href="commands.html">Commands</a><a href="guide.html">Guide</a><a href="changelog.html">Changelog</a><a href="status.html">Status</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#" data-discord>Discord</a></div>
+  Rosemary Host &middot; Made by Rxn &middot; <span data-ver></span><br>
+  Not affiliated with Discord.
+</div></footer>
+
+<script src="js/main.js"></script>
+<script>
+(function(){
+  var SB="https://njqgjcagbgrdlwrxiwgz.supabase.co", KEY="sb_publishable_Bw-rYUQ3Gv55rTKsRX_3yg_Fc1yzuxH";
+  var GH="https://api.github.com/repos/izaakmszarko2000-art/rosemary-host-releases/releases/latest";
+  var H={apikey:KEY};
+  // ok = server answered without a 5xx. cors:false uses no-cors, which only proves the server can be reached.
+  var SERVICES=[
+    {id:"site",name:"Website",desc:"rosemaryhost.site",url:"assets/logo.png?ts=",cors:true,ok:function(r){return r.ok}},
+    {id:"auth",name:"Accounts and sign in",desc:"Login with Discord or Google",url:SB+"/auth/v1/health",headers:H,cors:true,ok:function(r){return r.status<500}},
+    {id:"sync",name:"Cloud sync and plans",desc:"Backups, Premium and codes",url:SB+"/rest/v1/",headers:H,cors:true,ok:function(r){return r.status<500}},
+    {id:"ai",name:"AI assistant",desc:"Bot builder and Optimizer advisor",url:SB+"/functions/v1/assistant",cors:false,ok:function(){return true}},
+    {id:"dl",name:"Downloads and updates",desc:"App installer and update checks",url:GH,cors:true,every:10,ok:function(r){return r.status!==404&&r.status<500}}
+  ];
+  var list=document.getElementById("list");
+  SERVICES.forEach(function(s){
+    var d=document.createElement("div");d.className="glass svc";d.id="s-"+s.id;
+    d.innerHTML='<span class="dot chk"></span><div class="n"><b></b><span></span></div><div class="st"><b>Checking</b><span></span></div>';
+    d.querySelector(".n b").textContent=s.name;d.querySelector(".n span").textContent=s.desc;list.appendChild(d);
+  });
+  var runs=0,last={};
+  function check(s){
+    if(s.every&&runs%s.every!==0&&last[s.id])return Promise.resolve(last[s.id]);
+    var t=performance.now(), ctl=new AbortController(), to=setTimeout(function(){ctl.abort()},9000);
+    var url=s.url+(s.id==="site"?Date.now():"");
+    return fetch(url,{headers:s.headers,mode:s.cors?"cors":"no-cors",cache:"no-store",signal:ctl.signal}).then(function(r){
+      clearTimeout(to);var ms=Math.round(performance.now()-t);
+      var up=s.cors?s.ok(r):true;
+      return (last[s.id]={up:up,ms:ms});
+    }).catch(function(){clearTimeout(to);return {up:false,ms:0}});
+  }
+  function render(s,res){
+    var el=document.getElementById("s-"+s.id),dot=el.querySelector(".dot"),b=el.querySelector(".st b"),sp=el.querySelector(".st span");
+    var state=!res.up?"down":res.ms>2500?"slow":"up";
+    dot.className="dot "+state;
+    b.textContent=state==="down"?"Not reachable":state==="slow"?"Slow":"Operational";
+    sp.textContent=res.up?res.ms+" ms":"";
+    return state;
+  }
+  function run(){
+    runs++;
+    Promise.all(SERVICES.map(function(s){return check(s).then(function(r){return render(s,r)})})).then(function(states){
+      var down=states.filter(function(x){return x==="down"}).length, slow=states.filter(function(x){return x==="slow"}).length;
+      var dot=document.getElementById("odot"),t=document.getElementById("otitle"),sub=document.getElementById("osub");
+      if(down===0&&slow===0){dot.className="dot up";t.textContent="All systems operational";}
+      else if(down>=Math.ceil(states.length/2)){dot.className="dot down";t.textContent="Major outage";}
+      else if(down>0){dot.className="dot down";t.textContent="Partial outage";}
+      else{dot.className="dot slow";t.textContent="Some services are slow";}
+      sub.textContent="Checked "+new Date().toLocaleTimeString()+". If your own connection is down, this can show a false outage.";
+    });
+  }
+  run();setInterval(run,60000);
+  // notices and incident history are written by hand in data/status.json
+  fetch("data/status.json?ts="+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(!j)return;
+    if(j.notice){var n=document.getElementById("notice");n.textContent=j.notice;n.className="glass notice"+(j.level==="major"?" major":"");n.style.display="block";}
+    if(j.incidents&&j.incidents.length){
+      var box=document.getElementById("inc");box.innerHTML="";
+      j.incidents.forEach(function(i){var d=document.createElement("div");d.className="glass svc";d.innerHTML='<div class="n"><b></b><span></span></div><div class="st"></div>';
+        d.querySelector("b").textContent=i.title;d.querySelector(".n span").textContent=i.text||"";d.querySelector(".st").textContent=i.date||"";box.appendChild(d);});
+    }
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
