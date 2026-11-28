@@ -139,3 +139,5 @@ nav .links a.cur{color:var(--ink)}
 footer .flinks{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
 footer .flinks a{text-decoration:none}
 footer .flinks a:hover{text-decoration:underline}
+/* aurora (WebGL) replaces the soft orbs when available */
+.bg.gl .orb{display:none}
