@@ -1,7 +1,34 @@
 {
   "members": [
-    { "name": "Sigmarxn", "username": "sigmarxn", "role": "Owner", "id": "269279369757720576", "avatar": "assets/team/sigmarxn.jpg", "bio": "Owner of RosemaryHost\nhttps://rosemaryhost.site/ looking for staff.", "since": "2017-01-13" },
-    { "name": "Cranked", "username": null, "role": "Owner", "id": null, "avatar": "assets/team/cranked.jpg", "bio": null, "since": null },
-    { "name": "Musab", "username": null, "role": "Owner", "id": null, "avatar": "assets/team/musab.jpg", "bio": null, "since": null }
+    {
+      "name": "Sigmarxn",
+      "username": "834e",
+      "pronouns": null,
+      "role": "Owner",
+      "id": "269279369757720576",
+      "avatar": "assets/team/sigmarxn.jpg",
+      "bio": "Owner of RosemaryHost\nhttps://rosemaryhost.site/ looking for staff.",
+      "since": "2017-01-13"
+    },
+    {
+      "name": "cranked",
+      "username": "cranked.lol",
+      "pronouns": null,
+      "role": "Owner",
+      "id": "1332030573677514878",
+      "avatar": "assets/team/cranked.jpg",
+      "bio": "https://feds.lol/crak\nMaking Great Things.\nOccasionally, A Data Scientist 🔍\nProgrammer & Owner 🛠️\n✅ Contributors 350M+",
+      "since": "2025-01-24"
+    },
+    {
+      "name": "Musab",
+      "username": "musab12_",
+      "pronouns": "He/Him",
+      "role": "Owner",
+      "id": "1150798957988040785",
+      "avatar": "assets/team/musab.jpg",
+      "bio": "Nothing much\n\n🙃 Founder // TruffleMC | Asia\n🙃 Founder // ThunderMC | Network",
+      "since": "2023-09-12"
+    }
   ]
 }
