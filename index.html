@@ -4,10 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rosemary Host: run your Discord bots from one panel</title>
-<meta name="description" content="Rosemary Host is a Windows app that runs your Discord bots 24/7 with a glass control panel, 70+ commands and a full reply designer. Free download.">
+<meta name="description" content="Rosemary Host is a free Windows app that runs your Discord bots 24/7 with a glass control panel, 120 commands, a live server view, webhooks, an AI assistant and a full reply designer.">
 <meta property="og:title" content="Rosemary Host">
 <meta property="og:description" content="Run your Discord bots 24/7 from one rose-glass panel.">
-<meta property="og:image" content="assets/icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosemaryhost.site/">
+<meta property="og:image" content="https://rosemaryhost.site/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#A95765">
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -16,7 +20,7 @@
 
 <nav><div class="glass">
   <a class="brand" href="#top"><img src="assets/logo.png" alt="">Rosemary Host</a>
-  <div class="links"><a href="#features">Features</a><a href="#designer">Reply designer</a><a href="#start">Get started</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#features">Features</a><a href="commands.html">Commands</a><a href="guide.html">Guide</a><a href="changelog.html">Changelog</a><a href="#faq">FAQ</a><a href="#" data-discord>Discord</a></div>
   <a class="btn sm" href="#" data-dl>Download</a>
 </div></nav>
 
@@ -27,19 +31,21 @@
   <div class="cta">
     <a class="btn" href="#" data-dl><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Download for Windows</a>
     <a class="btn ghost" href="#features">See what it does</a>
+    <a class="btn ghost" href="#" data-discord>Join our Discord</a>
   </div>
   <div class="meta" id="meta">Windows 10 or 11 · 64-bit</div>
   <div id="started">Your download is starting. When it finishes, open the file to install.</div>
+  <div class="strip"><span>Live server view</span><span>Webhooks</span><span>AI assistant</span><span>Levels &amp; economy</span><span>Auto-moderation</span><span>Welcome messages</span></div>
 
   <div class="glass mock" aria-hidden="true">
     <div class="bar"><i></i><i></i><i></i></div>
     <div class="body">
-      <div class="side"><b>Rosemary Host</b><div class="on">Dashboard</div><div>Console</div><div>Bots</div><div>Commands</div><div>Messages</div><div>Appearance</div><div>Settings</div></div>
+      <div class="side"><b>Rosemary Host</b><div class="on">Dashboard</div><div>Console</div><div>Server</div><div>Community</div><div>Automation</div><div>Webhooks</div><div>Assistant</div><div>Settings</div></div>
       <div class="main">
         <div class="stat"><small>Status</small><strong>Online</strong></div>
         <div class="stat"><small>Bots</small><strong>3</strong></div>
-        <div class="stat"><small>Commands</small><strong>74</strong></div>
-        <div class="stat wide log"><span>[12:04:11]</span> Logged in as Rosemary#0001<br><span>[12:04:12]</span> Registered 74 commands<br><span>[12:04:14]</span> Presence set: Watching your server</div>
+        <div class="stat"><small>Commands</small><strong>120</strong></div>
+        <div class="stat wide log"><span>[12:04:11]</span> Logged in as Rosemary#0001<br><span>[12:04:12]</span> Registered 120 commands<br><span>[12:04:14]</span> Presence set: Watching your server</div>
       </div>
     </div>
   </div>
@@ -52,12 +58,31 @@
   <div class="grid">
     <div class="glass card"><div class="ic">⚡</div><h3>Runs 24/7 in the tray</h3><p>Close the window and your bots keep running. Start with Windows if you like, and watch everything in a built-in console.</p></div>
     <div class="glass card"><div class="ic">🤖</div><h3>Multiple bots</h3><p>Add several bot tokens and run them together. Turn each one on or off, and get an invite link for every bot.</p></div>
-    <div class="glass card"><div class="ic">🛡</div><h3>70+ commands</h3><p>Moderation, server tools, utility, fun and community commands are ready to use, so you don't need to write anything.</p></div>
+    <div class="glass card"><div class="ic">🛡</div><h3>120 commands</h3><p>Moderation, server tools, utility, fun and community commands are ready to use, so you don't need to write anything. <a href="commands.html">Browse them all</a>.</p></div>
+    <div class="glass card"><div class="ic">🖥</div><h3>Live server view</h3><p>See your Discord server inside the app. Click channels, read everyone's chat, send messages, pin, edit, kick and ban.</p></div>
+    <div class="glass card"><div class="ic">🔗</div><h3>Webhooks like Discohook</h3><p>Build messages with embeds and a live Discord-style preview, then send, edit or delete them through any webhook.</p></div>
+    <div class="glass card"><div class="ic">✨</div><h3>Built-in AI assistant</h3><p>Ask Rosemary for help with the app or your bot. It works straight away with nothing to set up.</p></div>
+    <div class="glass card"><div class="ic">🏆</div><h3>Community tools</h3><p>Levels with role rewards, an economy, birthdays, starboard, sticky messages, role panels and temporary voice channels.</p></div>
+    <div class="glass card"><div class="ic">🚨</div><h3>Auto-moderation and automation</h3><p>Block invites, spam and bad words. Set welcome and leave messages, auto-roles, a mod log and scheduled messages.</p></div>
     <div class="glass card"><div class="ic">✎</div><h3>Edit anything</h3><p>Rename or turn off any command, change what it says, and write your own commands from inside the app.</p></div>
+    <div class="glass card"><div class="ic">📊</div><h3>Stats and activity</h3><p>See your server's numbers, and a login history with IP address and country flag so you know who signed in.</p></div>
+    <div class="glass card"><div class="ic">💾</div><h3>Backups</h3><p>Your settings are backed up automatically every day, and you can restore one with a click.</p></div>
+    <div class="glass card"><div class="ic">🔔</div><h3>Alerts if something stops</h3><p>Get a desktop notification if your bots go offline unexpectedly, and they restart themselves.</p></div>
     <div class="glass card"><div class="ic">🎭</div><h3>Bot looks and status</h3><p>Set the status, activity text and name. Pick which device your bot appears on, like phone or PC.</p></div>
     <div class="glass card"><div class="ic">✦</div><h3>Glass interface</h3><p>A dark rose glass design with an animated background and plenty of effects to choose from.</p></div>
     <div class="glass card"><div class="ic">⟳</div><h3>Updates itself</h3><p>When a new version is out, the app asks you to update. One click and it restarts on the new version.</p></div>
-    <div class="glass card"><div class="ic">🔒</div><h3>Your tokens stay yours</h3><p>Tokens are stored on your computer and only sent to Discord. Back up or move your setup with export and import.</p></div>
+    <div class="glass card"><div class="ic">🔒</div><h3>Your tokens stay yours</h3><p>Tokens and webhook links are stored on your computer and never uploaded. Sign in with Discord or Google to keep your settings.</p></div>
+  </div></section>
+
+<section id="shots"><div class="wrap">
+  <div class="eyebrow">See it</div>
+  <h2>A look inside</h2>
+  <p class="sub">The real app, running on a real server.</p>
+  <div class="shots">
+    <figure><img src="assets/shot-dashboard.png" alt="Dashboard"><figcaption>Dashboard</figcaption></figure>
+    <figure><img src="assets/shot-server.png" alt="Live server view"><figcaption>Live server view</figcaption></figure>
+    <figure><img src="assets/shot-webhooks.png" alt="Webhooks"><figcaption>Webhooks with live preview</figcaption></figure>
+    <figure><img src="assets/shot-community.png" alt="Community"><figcaption>Community tools</figcaption></figure>
   </div>
 </div></section>
 
@@ -88,7 +113,7 @@
     <div class="glass step"><h3>Paste your bot token</h3><p>The setup wizard opens the Discord developer portal for you and tells you exactly what to click.</p></div>
     <div class="glass step"><h3>Press Start</h3><p>Your bot goes online. Close the window and it keeps running from the tray.</p></div>
   </div>
-  <div class="cta" style="margin-top:44px"><a class="btn" href="#" data-dl>Download Rosemary Host</a></div>
+  <div class="cta" style="margin-top:44px"><a class="btn" href="#" data-dl>Download Rosemary Host</a><a class="btn ghost" href="guide.html">Read the full guide</a></div>
 </div></section>
 
 <section id="faq"><div class="wrap" style="max-width:820px">
@@ -100,17 +125,21 @@
   <details class="glass"><summary>Where is my bot token stored?</summary><p>On your own computer, in the app's settings folder. It is only sent to Discord to log your bot in.</p></details>
   <details class="glass"><summary>How do I get a bot token?</summary><p>The setup wizard has an "Open developer portal" button and short instructions: create an application, open its Bot page, press Reset Token, copy it, and turn on the Privileged Gateway Intents.</p></details>
   <details class="glass"><summary>How do updates work?</summary><p>The app checks for a new version when it starts. If there is one, it shows a message with an Update now button, then restarts on the new version. Your settings are kept.</p></details>
+  <details class="glass"><summary>Do I need to enter an API key for the AI assistant?</summary><p>No. The Assistant works as soon as you are signed in. Nothing to paste or set up.</p></details>
+  <details class="glass"><summary>Do my bots stay online if my PC is off?</summary><p>No. Rosemary Host runs your bots from your own computer, so they stay online while it is on and running (it can start with Windows and runs in the tray).</p></details>
+  <details class="glass"><summary>Is it safe to sign in with Discord or Google?</summary><p>Yes. Sign-in only gives us your name, email and picture, used to save your settings. Your bot tokens never leave your PC. See the <a href="privacy.html" style="color:var(--rose-light)">Privacy Policy</a>.</p></details>
   <details class="glass"><summary>Does it cost anything?</summary><p>No. Rosemary Host is free to download and use.</p></details>
 </div></section>
 
 <div class="wrap"><div class="glass final">
   <h2>Put your bots to work</h2>
   <p class="sub" style="margin:0 auto 28px">Free for Windows 10 and 11.</p>
-  <a class="btn" href="#" data-dl>Download for Windows</a>
+  <div class="cta"><a class="btn" href="#" data-dl>Download for Windows</a><a class="btn ghost" href="#" data-discord>Join our Discord</a></div>
 </div></div>
 
 <footer><div class="wrap">
-  Rosemary Host &middot; Made by Rxn<br>
+  <div class="flinks"><a href="index.html">Home</a><a href="commands.html">Commands</a><a href="guide.html">Guide</a><a href="changelog.html">Changelog</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#" data-discord>Discord</a></div>
+  Rosemary Host &middot; Made by Rxn &middot; <span data-ver></span><br>
   Not affiliated with Discord.
 </div></footer>
 
