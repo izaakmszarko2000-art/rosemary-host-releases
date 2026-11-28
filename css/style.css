@@ -141,3 +141,5 @@ footer .flinks a{text-decoration:none}
 footer .flinks a:hover{text-decoration:underline}
 /* aurora (WebGL) replaces the soft orbs when available */
 .bg.gl .orb{display:none}
+.shotwrap{margin:64px auto 0;max-width:1000px;padding:0 4px}
+.shotwrap img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(217,154,154,.18),0 0 90px rgba(217,154,154,.12)}
