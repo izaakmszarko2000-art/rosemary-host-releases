@@ -1,7 +1,7 @@
 (function(){
   var OWNER="izaakmszarko2000-art", REPO="rosemary-host-releases";
   // Put your Discord server invite here (for example "https://discord.gg/abc123") and the Discord buttons appear on every page.
-  var DISCORD="";
+  var DISCORD="https://discord.gg/rosemaryhost";
   var DL="https://github.com/"+OWNER+"/"+REPO+"/releases/latest/download/RosemaryHost-Setup.exe";
   document.querySelectorAll("[data-dl]").forEach(function(a){
     a.setAttribute("href",DL);
