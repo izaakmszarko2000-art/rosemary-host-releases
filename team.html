@@ -79,6 +79,7 @@
 <script>
 (function(){
   var ICON='<svg viewBox="0 0 24 24" fill="#faa81a" aria-label="Owner"><path d="M3.2 8.1l4.3 3.6L12 4.5l4.5 7.2 4.3-3.6-1.9 10.4H5.1z"/><rect x="5" y="19.6" width="14" height="1.9" rx=".9"/></svg>';
+  var DEV='<svg viewBox="0 0 24 24" fill="#3ba55d" aria-label="Developer"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M9.5 9l-3 3 3 3M14.5 9l3 3-3 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var grid=document.getElementById("grid");
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function card(m,i){
@@ -86,6 +87,7 @@
     var top=el("div","top"),av=el("div","av"),im=el("img");im.alt=m.name;im.src=m.avatar;av.appendChild(im);top.appendChild(av);c.appendChild(top);
     var inn=el("div","in"),nm=el("div","nm");nm.appendChild(el("h3","",m.name));
     if(/owner|founder/i.test(m.role)){var b=el("span","rk");b.setAttribute("data-tip","Owner");b.innerHTML=ICON;nm.appendChild(b)}
+    if((m.badges||[]).indexOf("dev")>-1){var d=el("span","rk");d.setAttribute("data-tip","Developer");d.innerHTML=DEV;nm.appendChild(d)}
     inn.appendChild(nm);
     if(m.username)inn.appendChild(el("div","un","@"+m.username+(m.pronouns?" \u2022 "+m.pronouns:"")));
     if(m.bio){var bx=el("div","box");bx.appendChild(el("h4","","About me"));bx.appendChild(el("div","bio",m.bio));inn.appendChild(bx)}
